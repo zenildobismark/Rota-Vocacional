@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Descubra o caminho que combina com você · Rota Vocacional</title>
+  <meta name="description" content="Orientação vocacional: explore seus interesses, descubra áreas de afinidade e conheça profissões.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%236b4ee6'/%3E%3Ccircle cx='10' cy='29' r='3' fill='white'/%3E%3Ccircle cx='31' cy='11' r='4' fill='%23f2b544'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/components/cards/cards.css">
+  <link rel="stylesheet" href="/pages/home/home.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <div id="app-header"></div>
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Orientação vocacional</p>
+          <h1>Descubra o caminho que combina com&nbsp;você</h1>
+          <p class="lead">Responda a perguntas simples sobre o que você gosta e faz bem. Mostramos as áreas e profissões com mais afinidade com o seu perfil, sem rótulos e sem pressão.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="/pages/questionario/questionario.html" id="start-btn">Começar o questionário</a>
+            <a class="btn btn-secondary btn-lg" href="/pages/profissoes/profissoes.html">Explorar profissões</a>
+          </div>
+          <p class="hero-foot muted">Leva cerca de 5 minutos · Você pode pausar e continuar depois</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 520 440" class="route-svg" role="img" aria-label="Ilustração de um caminho com quatro paradas">
+            <path class="route-path" d="M60 380 C 150 370, 130 270, 220 262 S 330 300, 340 210 S 330 110, 440 70" fill="none" stroke="#6b4ee6" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+            <g class="stop s1"><circle cx="60" cy="380" r="15" fill="#fff" stroke="#6b4ee6" stroke-width="4"/><text x="84" y="412" class="stop-label">Interesses</text></g>
+            <g class="stop s2"><circle cx="220" cy="262" r="15" fill="#fff" stroke="#6b4ee6" stroke-width="4"/><text x="92" y="238" class="stop-label">Habilidades</text></g>
+            <g class="stop s3"><circle cx="340" cy="210" r="15" fill="#fff" stroke="#6b4ee6" stroke-width="4"/><text x="365" y="218" class="stop-label">Áreas</text></g>
+            <g class="stop s4"><circle cx="440" cy="70" r="15" fill="#fff" stroke="#6b4ee6" stroke-width="4"/><text x="350" y="46" class="stop-label">Profissões</text></g>
+            <g class="pin"><path d="M60 330c-14 0-24 10-24 23 0 17 24 32 24 32s24-15 24-32c0-13-10-23-24-23z" fill="#f2b544"/><circle cx="60" cy="353" r="8" fill="#fff"/></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Como funciona</p><h2>Três passos para enxergar melhor as suas opções</h2></div>
+        <ol class="steps">
+          <li class="card step"><span class="step-n">1</span><h3>Responda ao questionário</h3><p>São 15 perguntas em 5 etapas, sobre interesses, atividades preferidas e habilidades. Não existe resposta certa ou errada.</p></li>
+          <li class="card step"><span class="step-n">2</span><h3>Veja suas afinidades</h3><p>Calculamos a compatibilidade com cada área profissional e explicamos, em palavras simples, por que cada uma apareceu.</p></li>
+          <li class="card step"><span class="step-n">3</span><h3>Explore profissões</h3><p>Conheça atividades, habilidades, formação e possibilidades de atuação das profissões ligadas às suas áreas de maior afinidade.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section areas-section" id="areas">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Áreas profissionais</p><h2>Um mapa com as principais áreas</h2><p>Cada área reúne várias profissões. Clique para ver o que existe dentro de cada uma.</p></div>
+        <div id="areas-grid" class="grid grid-3"><div class="loading"><span class="spinner"></span>Carregando áreas…</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card note-band">
+          <h2>Uma bússola, não um destino</h2>
+          <p>O Rota Vocacional ajuda você a se conhecer melhor e a descobrir possibilidades. Os percentuais são <strong>indicadores orientativos</strong>, não uma avaliação científica nem uma garantia de sucesso profissional. A decisão é sempre sua, e conversar com familiares, professores e profissionais da área faz parte do caminho.</p>
+          <a class="btn btn-primary" href="/pages/questionario/questionario.html">Quero começar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="app-footer"></div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/api/api.js"></script>
+  <script src="/js/api/auth-api.js"></script>
+  <script src="/js/api/data-api.js"></script>
+  <script src="/js/services/auth-service.js"></script>
+  <script src="/js/utils/helpers.js"></script>
+  <script src="/js/utils/validation.js"></script>
+  <script src="/components/header/header.js"></script>
+  <script src="/components/footer/footer.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/components/cards/cards.js"></script>
+  <script src="/pages/home/home.js"></script>
+</body>
+</html>

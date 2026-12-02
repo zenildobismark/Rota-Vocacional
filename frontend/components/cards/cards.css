@@ -1,0 +1,24 @@
+/* Cartoes reutilizaveis: areas, profissoes, historico e barras de caracteristicas */
+.area-card { display: grid; gap: .8rem; position: relative; overflow: hidden; }
+.area-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--area-color, var(--violet)); }
+.area-card .icon-bubble { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 1.6rem; background: color-mix(in srgb, var(--area-color, var(--violet)) 14%, white); }
+.area-card h3 { font-size: 1.2rem; }
+.area-card p { color: var(--ink-soft); font-size: .98rem; }
+.area-card .rank { position: absolute; top: 1rem; right: 1.2rem; font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: var(--line); line-height: 1; }
+.score-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.score-row .score { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: var(--indigo); }
+.explain { font-size: .96rem; color: var(--ink-soft); border-left: 3px solid var(--amber); padding-left: .8rem; }
+
+.profession-card { display: grid; gap: .6rem; text-align: left; width: 100%; cursor: pointer; font: inherit; color: inherit; }
+.profession-card h3 { font-size: 1.15rem; }
+.profession-card p { color: var(--ink-soft); font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.profession-card .more { color: var(--violet); font-weight: 650; font-size: .92rem; }
+
+.history-item { display: grid; gap: .9rem; }
+.history-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.history-areas { display: flex; flex-wrap: wrap; gap: .5rem; }
+.history-areas .pill { background: color-mix(in srgb, var(--area-color, var(--violet)) 14%, white); }
+
+.trait-row { display: grid; gap: .3rem; }
+.trait-row .trait-top { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; font-size: .96rem; }
+.trait-row .trait-desc { font-size: .85rem; color: var(--muted); }

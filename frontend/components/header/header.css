@@ -1,0 +1,27 @@
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(246, 245, 251, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.header-inner { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
+.brand-mark { width: 38px; height: 38px; }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--ink); }
+.brand-name em { font-style: normal; color: var(--violet); }
+.site-nav { display: flex; align-items: center; gap: 1.6rem; }
+.site-nav > a { text-decoration: none; font-weight: 600; color: var(--ink-soft); padding: .35rem 0; border-bottom: 2px solid transparent; }
+.site-nav > a:hover { color: var(--indigo); }
+.site-nav a[aria-current="page"] { color: var(--indigo); border-bottom-color: var(--amber); }
+.nav-auth { display: flex; align-items: center; gap: .6rem; margin-left: .6rem; }
+.nav-auth[hidden] { display: none; }
+.nav-user { display: flex; align-items: center; gap: .5rem; text-decoration: none; font-weight: 650; color: var(--ink); }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--violet-soft); color: var(--indigo); display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
+.nav-toggle { display: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; width: 44px; height: 44px; place-items: center; }
+.nav-toggle .bars, .nav-toggle .bars::before, .nav-toggle .bars::after { display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px; position: relative; content: ""; }
+.nav-toggle .bars::before { position: absolute; top: -6px; }
+.nav-toggle .bars::after { position: absolute; top: 6px; }
+
+@media (max-width: 860px) {
+  .nav-toggle { display: grid; }
+  .site-nav { position: absolute; left: 0; right: 0; top: var(--header-h); background: #fff; border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+    flex-direction: column; align-items: stretch; gap: 0; padding: .6rem 1.25rem 1.2rem; display: none; }
+  .site-nav.open { display: flex; }
+  .site-nav > a { padding: .85rem 0; border-bottom: 1px solid var(--line); }
+  .nav-auth { margin: .8rem 0 0; flex-wrap: wrap; }
+}

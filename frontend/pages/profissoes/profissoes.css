@@ -1,0 +1,24 @@
+/* Catalogo de profissoes */
+.catalog-head { background: #fff; border-bottom: 1px solid var(--line); padding-bottom: 1.6rem; }
+.catalog-head .lead { color: var(--ink-soft); margin-top: .5rem; max-width: 40rem; }
+.search-bar { margin-top: 1.4rem; max-width: 36rem; }
+.search-bar .input { border-radius: 999px; padding: .95rem 1.4rem; box-shadow: var(--shadow-sm); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.chip { border: 2px solid var(--line); background: #fff; border-radius: 999px; padding: .4rem .95rem; font-weight: 600; font-size: .92rem; color: var(--ink-soft); transition: all .15s; }
+.chip:hover { border-color: var(--violet); }
+.chip[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: #fff; }
+.catalog-body { padding-block: 1.6rem 2rem; }
+#count { margin-bottom: 1rem; font-size: .95rem; }
+
+dialog { color: var(--ink); border: 0; border-radius: var(--radius-lg); padding: 0; width: min(94vw, 680px); max-height: 90vh; box-shadow: 0 30px 80px rgba(28, 31, 58, .35); }
+dialog::backdrop { background: rgba(28, 31, 58, .55); backdrop-filter: blur(2px); }
+.dlg-body { padding: clamp(1.3rem, 4vw, 2.2rem); display: grid; gap: 1.1rem; }
+.dlg-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+.dlg-head h2 { font-size: 1.8rem; }
+.dlg-close { flex: none; background: var(--paper); border: 0; width: 40px; height: 40px; border-radius: 50%; font-size: 1.2rem; }
+.dlg-section h3 { font-size: 1rem; font-family: var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--violet); margin-bottom: .4rem; }
+.dlg-section ul { display: grid; gap: .3rem; padding-left: 1.1rem; list-style: disc; }
+.tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+
+.tags a.pill { text-decoration: none; }
+.tags a.pill:hover { background: var(--violet); color: #fff; }

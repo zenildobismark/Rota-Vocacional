@@ -1,0 +1,15 @@
+.sidebar { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; box-shadow: var(--shadow-sm); position: sticky; top: calc(var(--header-h) + 1rem); }
+.sidebar-user { display: flex; gap: .8rem; align-items: center; padding-bottom: 1rem; margin-bottom: .8rem; border-bottom: 1px solid var(--line); min-width: 0; }
+.sidebar-user > div { display: grid; min-width: 0; }
+.sidebar-user strong, .sidebar-user span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar-user .muted { font-size: .85rem; }
+.avatar-lg { width: 46px; height: 46px; font-size: 1.15rem; flex: none; }
+.sidebar-nav { display: grid; gap: .25rem; }
+.sidebar-nav button { text-align: left; background: none; border: 0; padding: .7rem .9rem; border-radius: 12px; font-weight: 600; color: var(--ink-soft); }
+.sidebar-nav button:hover { background: var(--violet-soft); }
+.sidebar-nav button[aria-current="true"] { background: var(--violet); color: #fff; }
+@media (max-width: 860px) {
+  .sidebar { position: static; }
+  .sidebar-nav { grid-auto-flow: column; overflow-x: auto; }
+  .sidebar-nav button { white-space: nowrap; }
+}

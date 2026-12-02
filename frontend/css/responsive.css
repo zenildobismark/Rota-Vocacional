@@ -1,0 +1,12 @@
+/* Ajustes responsivos compartilhados (tablet <= 900px, celular <= 600px) */
+@media (max-width: 900px) {
+  :root { --header-h: 62px; }
+  body { font-size: 1rem; }
+  .section { padding-block: 2.4rem; }
+}
+@media (max-width: 600px) {
+  .container { width: min(100% - 1.5rem, var(--container)); }
+  .btn-lg { width: 100%; }
+  .card { padding: 1.2rem; }
+  .toast-region { bottom: .8rem; }
+}

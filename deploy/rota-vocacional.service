@@ -1,0 +1,23 @@
+# Servico systemd do Rota Vocacional.
+# Copie para /etc/systemd/system/rota-vocacional.service (veja docs/guia-execucao-e-hospedagem.md).
+[Unit]
+Description=Rota Vocacional (API REST em C++ + frontend)
+After=network-online.target mysql.service
+Wants=network-online.target mysql.service
+
+[Service]
+Type=simple
+User=rota
+Group=rota
+WorkingDirectory=/opt/rota-vocacional/backend
+ExecStart=/opt/rota-vocacional/backend/build/rota_server /etc/rota-vocacional/rota.env
+Restart=on-failure
+RestartSec=3
+# Endurecimento basico
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

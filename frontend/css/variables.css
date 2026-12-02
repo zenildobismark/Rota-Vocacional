@@ -1,0 +1,35 @@
+/* Rota Vocacional - tokens de design */
+:root {
+  /* cores */
+  --ink: #1c1f3a;
+  --ink-soft: #4a4f72;
+  --muted: #6b6f8c;
+  --indigo: #2b3a8f;
+  --violet: #6b4ee6;
+  --violet-soft: #ece8fd;
+  --sky: #4a8fe7;
+  --sky-soft: #e6f0fd;
+  --amber: #f2b544;
+  --amber-soft: #fdf3dc;
+  --paper: #f6f5fb;
+  --card: #ffffff;
+  --line: #e3e1f0;
+  --success: #1f9d6b;
+  --success-soft: #e2f6ee;
+  --danger: #c93a4f;
+  --danger-soft: #fdebee;
+
+  /* tipografia (fontes do sistema: funcionam offline) */
+  --font-body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+
+  /* espacamento e forma */
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --shadow-sm: 0 1px 2px rgba(43, 58, 143, .06), 0 2px 8px rgba(43, 58, 143, .05);
+  --shadow: 0 8px 30px rgba(43, 58, 143, .10);
+  --container: 1120px;
+  --header-h: 68px;
+  --ease: cubic-bezier(.22, .8, .3, 1);
+}

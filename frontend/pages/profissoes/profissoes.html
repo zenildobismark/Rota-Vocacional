@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de profissões · Rota Vocacional</title>
+  <meta name="description" content="Explore profissões por área, veja atividades, habilidades e formação.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%236b4ee6'/%3E%3Ccircle cx='10' cy='29' r='3' fill='white'/%3E%3Ccircle cx='31' cy='11' r='4' fill='%23f2b544'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/components/cards/cards.css">
+  <link rel="stylesheet" href="/pages/profissoes/profissoes.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <div id="app-header"></div>
+  <main id="main">
+    <section class="section catalog-head">
+      <div class="container">
+        <p class="eyebrow">Catálogo</p>
+        <h1>Explore profissões</h1>
+        <p class="lead">Pesquise por nome ou filtre por área profissional. Clique em uma profissão para ver os detalhes.</p>
+        <form class="search-bar" role="search" id="search-form">
+          <label class="sr-only" for="search">Buscar profissão pelo nome</label>
+          <input class="input" id="search" type="search" placeholder="Buscar profissão (ex.: enfermeiro, designer…)" autocomplete="off" maxlength="100">
+        </form>
+        <div class="chips" id="area-chips" role="group" aria-label="Filtrar por área profissional"></div>
+      </div>
+    </section>
+    <section class="container catalog-body">
+      <p class="muted" id="count" aria-live="polite"></p>
+      <div id="list" class="grid grid-3"></div>
+    </section>
+    <dialog id="profession-dialog" aria-labelledby="dlg-title">
+      <div class="dlg-body" id="dlg-body"></div>
+    </dialog>
+  </main>
+  <div id="app-footer"></div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/api/api.js"></script>
+  <script src="/js/api/auth-api.js"></script>
+  <script src="/js/api/data-api.js"></script>
+  <script src="/js/services/auth-service.js"></script>
+  <script src="/js/utils/helpers.js"></script>
+  <script src="/js/utils/validation.js"></script>
+  <script src="/components/header/header.js"></script>
+  <script src="/components/footer/footer.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/components/cards/cards.js"></script>
+  <script src="/pages/profissoes/profissoes.js"></script>
+</body>
+</html>

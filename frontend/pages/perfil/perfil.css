@@ -1,0 +1,13 @@
+/* Perfil */
+.profile-main { padding-block: 1.5rem 3rem; }
+.profile-layout { display: grid; grid-template-columns: 17rem 1fr; gap: 1.5rem; align-items: start; }
+.profile-content > section { display: grid; gap: 1.2rem; }
+.profile-content > section[hidden] { display: none; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.profile-content .form.card { max-width: 38rem; }
+.resume-grid { display: grid; gap: 1.2rem; }
+.attempt-banner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.list-stack { display: grid; gap: 1rem; }
+.profile-layout > * { min-width: 0; }
+@media (max-width: 860px) { .profile-layout { grid-template-columns: minmax(0, 1fr); } .form-row { grid-template-columns: 1fr; } }
+#resumo-body { display: grid; gap: 1.6rem; }

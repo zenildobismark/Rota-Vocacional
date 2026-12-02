@@ -1,0 +1,3 @@
+/* Cadastro: usa o layout de ../login/login.css; aqui ficam apenas ajustes proprios. */
+#pw-hint { transition: color .2s; }
+#pw-hint.ok { color: var(--success); }

@@ -1,0 +1,68 @@
+-- Rota Vocacional - seed 001: areas profissionais, caracteristicas e perfis das areas
+-- Gerado por database/tools/generate_seed.py (conteudo UTF-8).
+SET NAMES utf8mb4;
+
+INSERT INTO traits (slug, name, kind, description) VALUES ('tecnologia', 'Afinidade com tecnologia', 'interesse', 'Gosto por computadores, aplicativos, automação e novas tecnologias.');
+INSERT INTO traits (slug, name, kind, description) VALUES ('criatividade', 'Criatividade', 'habilidade', 'Facilidade para criar ideias, formas, textos e soluções originais.');
+INSERT INTO traits (slug, name, kind, description) VALUES ('comunicacao', 'Comunicação', 'habilidade', 'Clareza para explicar, argumentar, escrever e se expressar.');
+INSERT INTO traits (slug, name, kind, description) VALUES ('lideranca', 'Liderança', 'habilidade', 'Disposição para coordenar pessoas, decidir e assumir responsabilidades.');
+INSERT INTO traits (slug, name, kind, description) VALUES ('raciocinio-logico', 'Raciocínio lógico', 'habilidade', 'Capacidade de analisar problemas, encontrar padrões e raciocinar passo a passo.');
+INSERT INTO traits (slug, name, kind, description) VALUES ('investigacao', 'Investigação', 'interesse', 'Curiosidade para pesquisar, testar hipóteses e descobrir como as coisas funcionam.');
+INSERT INTO traits (slug, name, kind, description) VALUES ('atividades-praticas', 'Atividades práticas', 'interesse', 'Preferência por colocar a mão na massa: construir, consertar e executar.');
+INSERT INTO traits (slug, name, kind, description) VALUES ('trabalho-em-equipe', 'Trabalho em equipe', 'habilidade', 'Facilidade para colaborar, dividir tarefas e construir resultados em grupo.');
+INSERT INTO traits (slug, name, kind, description) VALUES ('empatia-cuidado', 'Empatia e cuidado com pessoas', 'interesse', 'Interesse em ouvir, acolher, ensinar e ajudar as pessoas.');
+INSERT INTO traits (slug, name, kind, description) VALUES ('organizacao-negocios', 'Organização e negócios', 'interesse', 'Interesse por planejamento, finanças, gestão e processos.');
+
+INSERT INTO professional_areas (slug, name, description, icon, color, display_order) VALUES ('tecnologia', 'Tecnologia e Computação', 'Criação de sistemas, análise de dados, redes e segurança digital.', '💻', '#4A6CF7', 1);
+INSERT INTO professional_areas (slug, name, description, icon, color, display_order) VALUES ('saude', 'Saúde e Bem-estar', 'Cuidado com a saúde física e mental das pessoas e promoção da qualidade de vida.', '🩺', '#E0527A', 2);
+INSERT INTO professional_areas (slug, name, description, icon, color, display_order) VALUES ('educacao', 'Educação e Ciências Humanas', 'Ensino, desenvolvimento humano, acolhimento social e compreensão da sociedade.', '📚', '#E39B2D', 3);
+INSERT INTO professional_areas (slug, name, description, icon, color, display_order) VALUES ('artes-comunicacao', 'Artes, Design e Comunicação', 'Criação visual, narrativa, mídia, publicidade e expressão cultural.', '🎨', '#9B5DE5', 4);
+INSERT INTO professional_areas (slug, name, description, icon, color, display_order) VALUES ('negocios', 'Negócios, Gestão e Finanças', 'Administração de organizações, finanças, empreendedorismo e mercado.', '📊', '#2A9D8F', 5);
+INSERT INTO professional_areas (slug, name, description, icon, color, display_order) VALUES ('engenharia', 'Engenharia e Construção', 'Projeto, construção e otimização de estruturas, máquinas e sistemas.', '🏗️', '#5C6B7A', 6);
+INSERT INTO professional_areas (slug, name, description, icon, color, display_order) VALUES ('ciencias', 'Ciências e Pesquisa', 'Investigação científica sobre a natureza, a matéria, a vida e os dados.', '🔬', '#3BA3D0', 7);
+INSERT INTO professional_areas (slug, name, description, icon, color, display_order) VALUES ('direito-servico-publico', 'Direito e Serviço Público', 'Defesa de direitos, justiça, gestão pública e políticas para a sociedade.', '⚖️', '#7A5C99', 8);
+
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 5 FROM professional_areas a JOIN traits t ON t.slug = 'tecnologia' WHERE a.slug = 'tecnologia';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 5 FROM professional_areas a JOIN traits t ON t.slug = 'raciocinio-logico' WHERE a.slug = 'tecnologia';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 3 FROM professional_areas a JOIN traits t ON t.slug = 'investigacao' WHERE a.slug = 'tecnologia';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'criatividade' WHERE a.slug = 'tecnologia';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'trabalho-em-equipe' WHERE a.slug = 'tecnologia';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 1 FROM professional_areas a JOIN traits t ON t.slug = 'atividades-praticas' WHERE a.slug = 'tecnologia';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 5 FROM professional_areas a JOIN traits t ON t.slug = 'empatia-cuidado' WHERE a.slug = 'saude';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 4 FROM professional_areas a JOIN traits t ON t.slug = 'investigacao' WHERE a.slug = 'saude';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 3 FROM professional_areas a JOIN traits t ON t.slug = 'atividades-praticas' WHERE a.slug = 'saude';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 3 FROM professional_areas a JOIN traits t ON t.slug = 'trabalho-em-equipe' WHERE a.slug = 'saude';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'comunicacao' WHERE a.slug = 'saude';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'raciocinio-logico' WHERE a.slug = 'saude';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 5 FROM professional_areas a JOIN traits t ON t.slug = 'comunicacao' WHERE a.slug = 'educacao';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 4 FROM professional_areas a JOIN traits t ON t.slug = 'empatia-cuidado' WHERE a.slug = 'educacao';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 3 FROM professional_areas a JOIN traits t ON t.slug = 'criatividade' WHERE a.slug = 'educacao';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'lideranca' WHERE a.slug = 'educacao';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'trabalho-em-equipe' WHERE a.slug = 'educacao';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'investigacao' WHERE a.slug = 'educacao';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 5 FROM professional_areas a JOIN traits t ON t.slug = 'criatividade' WHERE a.slug = 'artes-comunicacao';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 4 FROM professional_areas a JOIN traits t ON t.slug = 'comunicacao' WHERE a.slug = 'artes-comunicacao';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'tecnologia' WHERE a.slug = 'artes-comunicacao';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'trabalho-em-equipe' WHERE a.slug = 'artes-comunicacao';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 5 FROM professional_areas a JOIN traits t ON t.slug = 'organizacao-negocios' WHERE a.slug = 'negocios';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 5 FROM professional_areas a JOIN traits t ON t.slug = 'lideranca' WHERE a.slug = 'negocios';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 3 FROM professional_areas a JOIN traits t ON t.slug = 'comunicacao' WHERE a.slug = 'negocios';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 3 FROM professional_areas a JOIN traits t ON t.slug = 'raciocinio-logico' WHERE a.slug = 'negocios';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'trabalho-em-equipe' WHERE a.slug = 'negocios';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 5 FROM professional_areas a JOIN traits t ON t.slug = 'atividades-praticas' WHERE a.slug = 'engenharia';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 5 FROM professional_areas a JOIN traits t ON t.slug = 'raciocinio-logico' WHERE a.slug = 'engenharia';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 3 FROM professional_areas a JOIN traits t ON t.slug = 'tecnologia' WHERE a.slug = 'engenharia';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'investigacao' WHERE a.slug = 'engenharia';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'trabalho-em-equipe' WHERE a.slug = 'engenharia';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'criatividade' WHERE a.slug = 'engenharia';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 5 FROM professional_areas a JOIN traits t ON t.slug = 'investigacao' WHERE a.slug = 'ciencias';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 4 FROM professional_areas a JOIN traits t ON t.slug = 'raciocinio-logico' WHERE a.slug = 'ciencias';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'atividades-praticas' WHERE a.slug = 'ciencias';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'tecnologia' WHERE a.slug = 'ciencias';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 1 FROM professional_areas a JOIN traits t ON t.slug = 'comunicacao' WHERE a.slug = 'ciencias';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 5 FROM professional_areas a JOIN traits t ON t.slug = 'comunicacao' WHERE a.slug = 'direito-servico-publico';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 3 FROM professional_areas a JOIN traits t ON t.slug = 'lideranca' WHERE a.slug = 'direito-servico-publico';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 3 FROM professional_areas a JOIN traits t ON t.slug = 'organizacao-negocios' WHERE a.slug = 'direito-servico-publico';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 3 FROM professional_areas a JOIN traits t ON t.slug = 'raciocinio-logico' WHERE a.slug = 'direito-servico-publico';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'empatia-cuidado' WHERE a.slug = 'direito-servico-publico';
+INSERT INTO area_traits (area_id, trait_id, weight) SELECT a.id, t.id, 2 FROM professional_areas a JOIN traits t ON t.slug = 'investigacao' WHERE a.slug = 'direito-servico-publico';

@@ -1,0 +1,5 @@
+{
+  "name": "rota-vocacional-backend",
+  "version-string": "1.0.0",
+  "dependencies": [ "crow", "asio", "nlohmann-json", "libsodium" ]
+}

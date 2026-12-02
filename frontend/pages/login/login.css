@@ -1,0 +1,13 @@
+/* Login (layout tambem usado por cadastro e recuperar-senha) */
+.auth-shell { padding-block: clamp(1.5rem, 5vw, 3.5rem); }
+.auth-card { display: grid; grid-template-columns: 1fr 1.1fr; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; max-width: 960px; margin-inline: auto; }
+.auth-card.single { grid-template-columns: 1fr; max-width: 520px; }
+.auth-panel { background: linear-gradient(160deg, var(--indigo), var(--violet)); color: #fff; padding: 2.4rem; display: flex; flex-direction: column; justify-content: flex-end; gap: .8rem; min-height: 100%; }
+.auth-panel h2 { font-size: 1.9rem; }
+.auth-panel p { color: #e4e0ff; }
+.panel-route { width: 100%; max-width: 320px; margin-bottom: auto; }
+.auth-form-wrap { padding: clamp(1.5rem, 4vw, 2.6rem); display: grid; gap: .9rem; align-content: start; }
+.auth-form-wrap h1 { font-size: 2rem; }
+.auth-links { margin-top: .4rem; color: var(--ink-soft); font-size: .96rem; }
+.auth-links a { color: var(--violet); font-weight: 650; }
+@media (max-width: 760px) { .auth-card { grid-template-columns: 1fr; } .auth-panel { display: none; } }
