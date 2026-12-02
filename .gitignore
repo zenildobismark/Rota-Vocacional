@@ -1,0 +1,23 @@
+# segredos
+.env
+backend/.env
+*.env.local
+
+# build
+backend/build/
+build/
+out/
+cmake-build-*/
+vcpkg_installed/
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.zip
+
+# editores
+.vs/
+.vscode/
+.idea/
+*.user
