@@ -72,12 +72,6 @@ Plataforma web de **orientação vocacional**: o usuário responde a um question
 21. [Hospedagem com Docker (passo a passo do zero)](#21-hospedagem-com-docker-passo-a-passo-do-zero)
 22. [Situação dos testes e limitações conhecidas](#22-situação-dos-testes-e-limitações-conhecidas)
 
-Só quer colocar o site no ar? Vá direto para [Hospedagem com Docker](#21-hospedagem-com-docker-passo-a-passo-do-zero): o guia instala tudo (WSL, Docker e Cloudflare) e dispensa compilar à mão.
-
-Documentação complementar: [`docs/guia-execucao-e-hospedagem.md`](docs/guia-execucao-e-hospedagem.md) (do zero até a hospedagem), [`docs/architecture.md`](docs/architecture.md) (decisões de arquitetura e algoritmo) e [`docs/api.md`](docs/api.md) (referência dos endpoints).
-
----
-
 ## 1. Descrição do projeto
 
 Funcionalidades:
