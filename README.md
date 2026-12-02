@@ -49,7 +49,6 @@ Plataforma web de **orientação vocacional**: o usuário responde a um question
 ---
 
 ## Índice
-0. [**Hospedagem com Docker (passo a passo do zero)**](#hospedagem-com-docker-passo-a-passo-do-zero)
 1. [Descrição do projeto](#1-descrição-do-projeto)
 2. [Tecnologias utilizadas](#2-tecnologias-utilizadas)
 3. [Arquitetura da aplicação](#3-arquitetura-da-aplicação)
@@ -70,135 +69,12 @@ Plataforma web de **orientação vocacional**: o usuário responde a um question
 18. [Primeiro cadastro](#18-primeiro-cadastro)
 19. [Executar os testes](#19-executar-os-testes)
 20. [Problemas comuns e soluções](#20-problemas-comuns-e-soluções)
-21. [Situação dos testes e limitações conhecidas](#21-situação-dos-testes-e-limitações-conhecidas)
+21. [Hospedagem com Docker (passo a passo do zero)](#21-hospedagem-com-docker-passo-a-passo-do-zero)
+22. [Situação dos testes e limitações conhecidas](#22-situação-dos-testes-e-limitações-conhecidas)
 
-Só quer colocar o site no ar? Vá direto para [Hospedagem com Docker](#hospedagem-com-docker-passo-a-passo-do-zero): o guia instala tudo (WSL, Docker e Cloudflare) e dispensa compilar à mão.
+Só quer colocar o site no ar? Vá direto para [Hospedagem com Docker](#21-hospedagem-com-docker-passo-a-passo-do-zero): o guia instala tudo (WSL, Docker e Cloudflare) e dispensa compilar à mão.
 
 Documentação complementar: [`docs/guia-execucao-e-hospedagem.md`](docs/guia-execucao-e-hospedagem.md) (do zero até a hospedagem), [`docs/architecture.md`](docs/architecture.md) (decisões de arquitetura e algoritmo) e [`docs/api.md`](docs/api.md) (referência dos endpoints).
-
----
-
-## Hospedagem com Docker (passo a passo do zero)
-
-Este guia coloca o site no ar no seu computador usando Docker. Você não precisa instalar compilador, CMake nem MySQL: o servidor e o banco rodam em contêineres. No fim, o site abre em `http://localhost:8080` e, se quiser, você gera um link público para mostrar a outras pessoas.
-
-É uma configuração de demonstração. O site fica acessível só enquanto o seu PC estiver ligado e o Docker aberto. Para deixá-lo no ar o tempo todo, veja a última seção.
-
-```
-Visitante → Cloudflare Tunnel → seu PC (localhost:8080) → Docker
-                                                          ├─ app: servidor C++ + interface
-                                                          └─ mysql: banco de dados
-```
-
-O servidor C++ entrega a interface e a API, e o MySQL guarda os dados. O Docker roda os dois, e o Cloudflare Tunnel expõe o site na internet sem você mexer no roteador.
-
-Requisitos:
-
-- Windows 10 (22H2) ou Windows 11, 64 bits.
-- 8 GB de RAM e 10 GB livres em disco.
-- Virtualização ativa. No Gerenciador de Tarefas, em Desempenho > CPU, deve aparecer "Virtualização: Habilitada". Se não aparecer, ative VT-x (Intel) ou SVM (AMD) na BIOS.
-
-Rode todos os comandos no PowerShell.
-
-### Passo 1. Instalar o WSL
-
-O Docker Desktop usa o WSL para rodar Linux dentro do Windows. Abra o PowerShell como administrador e rode:
-
-```powershell
-wsl --install --no-distribution
-```
-
-Reinicie o computador e confira com `wsl --status`. Se aparecer "Versão Padrão: 2", está certo.
-
-### Passo 2. Instalar o Docker Desktop
-
-```powershell
-winget install --id Docker.DockerDesktop -e
-```
-
-Sem o `winget`, baixe o instalador em <https://www.docker.com/products/docker-desktop/> e mantenha marcada a opção "Use WSL 2". Reinicie se o instalador pedir.
-
-Abra o Docker Desktop, aceite os termos e pule o login, que não é obrigatório. Espere aparecer "Engine running" no canto inferior esquerdo (leva um ou dois minutos na primeira vez) e teste:
-
-```powershell
-docker run hello-world
-```
-
-Se imprimir "Hello from Docker!", está funcionando. A partir daqui, o Docker Desktop precisa estar aberto sempre que você for usar o site.
-
-### Passo 3. Baixar o projeto
-
-```powershell
-git clone https://github.com/zenildobismark/Rota-Vocacional.git
-cd Rota-Vocacional
-```
-
-Sem o Git, instale com `winget install --id Git.Git -e` ou use **Code > Download ZIP** no GitHub e extraia. O PowerShell precisa estar na pasta que contém o `docker-compose.yml`.
-
-### Passo 4. Subir o site
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\iniciar-demo.ps1
-```
-
-O script cria o `.env` com senhas aleatórias (só na primeira vez), compila o servidor, sobe o MySQL com as tabelas e os dados iniciais e espera a API responder. A primeira execução leva alguns minutos; as seguintes são rápidas. O `.env` fica só na sua máquina e já está no `.gitignore`, então não vai para o GitHub.
-
-Quando aparecer `Site no ar`, abra <http://localhost:8080>, crie uma conta e responda o questionário para testar.
-
-### Passo 5. Gerar um link público
-
-Instale o `cloudflared` e feche e abra o PowerShell em seguida:
-
-```powershell
-winget install --id Cloudflare.cloudflared -e
-```
-
-Depois rode o script com `-Publico`:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\iniciar-demo.ps1 -Publico
-```
-
-Em poucos segundos aparece uma linha como `https://alguma-coisa.trycloudflare.com`. Esse é o link. Deixe a janela aberta: `Ctrl + C` ou fechar o PowerShell derruba o link, e o site local continua funcionando.
-
-Antes de compartilhar, tenha em mente que:
-
-- o link muda a cada execução e não exige conta na Cloudflare;
-- qualquer pessoa com o link pode acessar o site e criar conta;
-- a recuperação de senha não envia e-mail (o link só aparece em `docker compose logs app`), então evite usá-la na demonstração.
-
-### No dia a dia
-
-Rode na pasta do projeto, com o Docker Desktop aberto.
-
-| Para | Comando |
-|---|---|
-| Ligar o site | `powershell -ExecutionPolicy Bypass -File .\iniciar-demo.ps1` |
-| Ligar com link público | o mesmo comando, com `-Publico` no final |
-| Desligar (os dados ficam salvos) | o mesmo comando, com `-Parar` |
-| Desligar e apagar o banco | o mesmo comando, com `-Apagar` |
-| Ver o estado dos contêineres | `docker compose ps` |
-| Ver os logs do servidor | `docker compose logs app` |
-| Aplicar mudanças no código | `docker compose up -d --build` |
-
-### Se der erro
-
-| O que apareceu | O que fazer |
-|---|---|
-| "WSL not installed" no Docker Desktop | Refaça o [passo 1](#passo-1-instalar-o-wsl) e reinicie o PC. |
-| `failed to connect to the docker API` | O Docker Desktop está fechado. Abra e espere o "Engine running". |
-| Erro de virtualização ao iniciar o Docker | Ative VT-x ou SVM na BIOS. |
-| `no such host`, `Unable to locate package` ou falha de download no build | Problema de rede ou DNS, comum em redes de escola e trabalho. Rode o script de novo ou troque de rede. |
-| Build falha por falta de memória | No Docker Desktop, em Settings > Resources, suba a memória para 4 GB ou mais. |
-| "running scripts is disabled" | Use o comando com `-ExecutionPolicy Bypass`, como nos passos acima. |
-| `A API nao respondeu a tempo` | Tente abrir <http://localhost:8080>. Se não abrir, veja `docker compose logs app`. |
-| Porta 8080 em uso | Feche o programa que está usando a porta e rode o script de novo. |
-| `cloudflared` não reconhecido | Reabra o PowerShell. Se persistir, ele está em `C:\Program Files (x86)\cloudflared\cloudflared.exe`. |
-| Mudou as senhas do `.env` e o servidor não conecta ao banco | O MySQL só lê as senhas ao criar o banco. Rode com `-Apagar` e suba de novo (isso apaga os dados). |
-
-### Para deixar no ar o tempo todo
-
-O guia acima serve para demonstração. Um site permanente precisa de uma VPS Linux e de um domínio. O `Dockerfile` e o `docker-compose.yml` funcionam lá do mesmo jeito, e a pasta [`deploy/`](deploy/) traz modelos de Nginx (com HTTPS via Certbot) e de systemd, para rodar sem Docker.
 
 ---
 
@@ -463,7 +339,7 @@ python -m http.server 5500          # se tiver Python
 # ou:  extensão "Live Server" do VS Code (clique direito em index.html → Open with Live Server)
 ```
 
-Depois ajuste `CORS_ORIGIN=http://localhost:5500` no `.env` e reinicie o servidor C++. **Atenção:** veja a limitação do CORS na seção 21 — por isso a Opção A é a recomendada.
+Depois ajuste `CORS_ORIGIN=http://localhost:5500` no `.env` e reinicie o servidor C++. **Atenção:** veja a limitação do CORS na seção 22 — por isso a Opção A é a recomendada.
 
 ## 16. Configurar a URL da API
 
@@ -559,11 +435,133 @@ node frontend\tests\ui_smoke_test.js
 | Porta 8080 em uso | Outro programa usa a porta | Mude `SERVER_PORT` no `.env` e a URL no navegador (e `config.js` se o frontend for separado) |
 | Páginas sem estilo / em branco ao abrir o `.html` com duplo clique | `file://` não é suportado | Acesse por `http://localhost:8080` (seção 15) |
 | "Não foi possível conectar ao servidor" no navegador | Backend parado ou `API_BASE_URL` errado | Inicie `rota_server.exe`; confira `frontend/js/config.js` |
-| Erro de CORS no console (frontend em outra porta) | `CORS_ORIGIN` diferente do endereço real ou limitação do pré-voo | Use a Opção A (seção 15); veja a seção 21 |
+| Erro de CORS no console (frontend em outra porta) | `CORS_ORIGIN` diferente do endereço real ou limitação do pré-voo | Use a Opção A (seção 15); veja a seção 22 |
 | "Muitas tentativas de login" (429) | 8 falhas em 10 minutos para o mesmo e-mail | Aguarde alguns minutos ou reinicie o servidor |
 | Link de recuperação não chega por e-mail | Envio real não implementado | O link aparece no console do servidor |
 
-## 21. Situação dos testes e limitações conhecidas
+## 21. Hospedagem com Docker (passo a passo do zero)
+
+Este guia coloca o site no ar no seu computador usando Docker. Você não precisa instalar compilador, CMake nem MySQL: o servidor e o banco rodam em contêineres. No fim, o site abre em `http://localhost:8080` e, se quiser, você gera um link público para mostrar a outras pessoas.
+
+É uma configuração de demonstração. O site fica acessível só enquanto o seu PC estiver ligado e o Docker aberto. Para deixá-lo no ar o tempo todo, veja o fim deste guia.
+
+```
+Visitante → Cloudflare Tunnel → seu PC (localhost:8080) → Docker
+                                                          ├─ app: servidor C++ + interface
+                                                          └─ mysql: banco de dados
+```
+
+O servidor C++ entrega a interface e a API, e o MySQL guarda os dados. O Docker roda os dois, e o Cloudflare Tunnel expõe o site na internet sem você mexer no roteador.
+
+Requisitos:
+
+- Windows 10 (22H2) ou Windows 11, 64 bits.
+- 8 GB de RAM e 10 GB livres em disco.
+- Virtualização ativa. No Gerenciador de Tarefas, em Desempenho > CPU, deve aparecer "Virtualização: Habilitada". Se não aparecer, ative VT-x (Intel) ou SVM (AMD) na BIOS.
+
+Rode todos os comandos no PowerShell.
+
+### Passo 1. Instalar o WSL
+
+O Docker Desktop usa o WSL para rodar Linux dentro do Windows. Abra o PowerShell como administrador e rode:
+
+```powershell
+wsl --install --no-distribution
+```
+
+Reinicie o computador e confira com `wsl --status`. Se aparecer "Versão Padrão: 2", está certo.
+
+### Passo 2. Instalar o Docker Desktop
+
+```powershell
+winget install --id Docker.DockerDesktop -e
+```
+
+Sem o `winget`, baixe o instalador em <https://www.docker.com/products/docker-desktop/> e mantenha marcada a opção "Use WSL 2". Reinicie se o instalador pedir.
+
+Abra o Docker Desktop, aceite os termos e pule o login, que não é obrigatório. Espere aparecer "Engine running" no canto inferior esquerdo (leva um ou dois minutos na primeira vez) e teste:
+
+```powershell
+docker run hello-world
+```
+
+Se imprimir "Hello from Docker!", está funcionando. A partir daqui, o Docker Desktop precisa estar aberto sempre que você for usar o site.
+
+### Passo 3. Baixar o projeto
+
+```powershell
+git clone https://github.com/zenildobismark/Rota-Vocacional.git
+cd Rota-Vocacional
+```
+
+Sem o Git, instale com `winget install --id Git.Git -e` ou use **Code > Download ZIP** no GitHub e extraia. O PowerShell precisa estar na pasta que contém o `docker-compose.yml`.
+
+### Passo 4. Subir o site
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\iniciar-demo.ps1
+```
+
+O script cria o `.env` com senhas aleatórias (só na primeira vez), compila o servidor, sobe o MySQL com as tabelas e os dados iniciais e espera a API responder. A primeira execução leva alguns minutos; as seguintes são rápidas. O `.env` fica só na sua máquina e já está no `.gitignore`, então não vai para o GitHub.
+
+Quando aparecer `Site no ar`, abra <http://localhost:8080>, crie uma conta e responda o questionário para testar.
+
+### Passo 5. Gerar um link público
+
+Instale o `cloudflared` e feche e abra o PowerShell em seguida:
+
+```powershell
+winget install --id Cloudflare.cloudflared -e
+```
+
+Depois rode o script com `-Publico`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\iniciar-demo.ps1 -Publico
+```
+
+Em poucos segundos aparece uma linha como `https://alguma-coisa.trycloudflare.com`. Esse é o link. Deixe a janela aberta: `Ctrl + C` ou fechar o PowerShell derruba o link, e o site local continua funcionando.
+
+Antes de compartilhar, tenha em mente que:
+
+- o link muda a cada execução e não exige conta na Cloudflare;
+- qualquer pessoa com o link pode acessar o site e criar conta;
+- a recuperação de senha não envia e-mail (o link só aparece em `docker compose logs app`), então evite usá-la na demonstração.
+
+### No dia a dia
+
+Rode na pasta do projeto, com o Docker Desktop aberto.
+
+| Para | Comando |
+|---|---|
+| Ligar o site | `powershell -ExecutionPolicy Bypass -File .\iniciar-demo.ps1` |
+| Ligar com link público | o mesmo comando, com `-Publico` no final |
+| Desligar (os dados ficam salvos) | o mesmo comando, com `-Parar` |
+| Desligar e apagar o banco | o mesmo comando, com `-Apagar` |
+| Ver o estado dos contêineres | `docker compose ps` |
+| Ver os logs do servidor | `docker compose logs app` |
+| Aplicar mudanças no código | `docker compose up -d --build` |
+
+### Se der erro
+
+| O que apareceu | O que fazer |
+|---|---|
+| "WSL not installed" no Docker Desktop | Refaça o [passo 1](#passo-1-instalar-o-wsl) e reinicie o PC. |
+| `failed to connect to the docker API` | O Docker Desktop está fechado. Abra e espere o "Engine running". |
+| Erro de virtualização ao iniciar o Docker | Ative VT-x ou SVM na BIOS. |
+| `no such host`, `Unable to locate package` ou falha de download no build | Problema de rede ou DNS, comum em redes de escola e trabalho. Rode o script de novo ou troque de rede. |
+| Build falha por falta de memória | No Docker Desktop, em Settings > Resources, suba a memória para 4 GB ou mais. |
+| "running scripts is disabled" | Use o comando com `-ExecutionPolicy Bypass`, como nos passos acima. |
+| `A API nao respondeu a tempo` | Tente abrir <http://localhost:8080>. Se não abrir, veja `docker compose logs app`. |
+| Porta 8080 em uso | Feche o programa que está usando a porta e rode o script de novo. |
+| `cloudflared` não reconhecido | Reabra o PowerShell. Se persistir, ele está em `C:\Program Files (x86)\cloudflared\cloudflared.exe`. |
+| Mudou as senhas do `.env` e o servidor não conecta ao banco | O MySQL só lê as senhas ao criar o banco. Rode com `-Apagar` e suba de novo (isso apaga os dados). |
+
+### Para deixar no ar o tempo todo
+
+O guia acima serve para demonstração. Um site permanente precisa de uma VPS Linux e de um domínio. O `Dockerfile` e o `docker-compose.yml` funcionam lá do mesmo jeito, e a pasta [`deploy/`](deploy/) traz modelos de Nginx (com HTTPS via Certbot) e de systemd, para rodar sem Docker.
+
+## 22. Situação dos testes e limitações conhecidas
 
 **O que foi efetivamente executado (ambiente Linux — Ubuntu 24.04, GCC, MySQL 8.0.46, libsodium, Crow 1.2.0):**
 - Build completo do backend com CMake + execução de **23 testes unitários C++** (afinidade, JWT, Argon2id, validações): todos passaram.
